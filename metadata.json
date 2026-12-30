@@ -1,0 +1,6 @@
+{
+  "name": "PARTY ROULETTE",
+  "description": "Mobile-first bilingual (SK/EN) multiplayer party & drinking game with real-time rooms, QR invites, live voting, Wheel of Fortune, secret missions, mini-games, and 540+ unique cards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

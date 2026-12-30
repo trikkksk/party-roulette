@@ -1,0 +1,155 @@
+{
+  "entities": {
+    "Room": {
+      "title": "MultiplayerRoom",
+      "description": "Authoritative shared state for a real-time PARTY ROULETTE room (up to 30 players).",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[0-9]{6}$" },
+        "hostId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "status": { "type": "string", "enum": ["lobby", "playing", "paused", "finished"] },
+        "locked": { "type": "boolean" },
+        "categories": { "type": "array" },
+        "intensity": { "type": "string", "enum": ["chill", "party", "wild", "spicy", "chaos"] },
+        "drinkMode": { "type": "string", "enum": ["alcohol", "alcohol_free", "mixed"] },
+        "votingDuration": { "type": "number" },
+        "autoAdvance": { "type": "boolean" },
+        "maxRounds": { "type": "number" },
+        "scoringEnabled": { "type": "boolean" },
+        "anonymousVoting": { "type": "boolean" },
+        "round": { "type": "number" },
+        "activePlayerId": { "type": "string", "maxLength": 128 },
+        "secondaryPlayerId": { "type": "string", "maxLength": 128 },
+        "currentCardId": { "type": "string", "maxLength": 128 },
+        "currentCardCustom": { "type": "object" },
+        "cardFlipped": { "type": "boolean" },
+        "cardStartedAt": { "type": "number" },
+        "cardTimerSeconds": { "type": "number" },
+        "usedCardIds": { "type": "array" },
+        "activeRuleSk": { "type": "string", "maxLength": 400 },
+        "activeRuleEn": { "type": "string", "maxLength": 400 },
+        "activeRuleRoundsLeft": { "type": "number" },
+        "activeView": { "type": "string", "enum": ["card", "vote", "wheel", "secret", "minigame"] },
+        "activeMiniGame": { "type": "string", "maxLength": 40 },
+        "miniGameSeed": { "type": "number" },
+        "wheelOutcome": { "type": "object" },
+        "activeMission": { "type": "object" },
+        "vote": { "type": "object" },
+        "skipRequests": { "type": "array" },
+        "startedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "hostId", "status", "locked", "categories", "intensity", "drinkMode", "round", "activeView", "createdAt", "updatedAt"]
+    },
+    "Player": {
+      "title": "RoomPlayer",
+      "description": "A connected player inside a multiplayer room.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 28 },
+        "avatar": { "type": "string", "maxLength": 16 },
+        "color": { "type": "string", "maxLength": 20 },
+        "emoji": { "type": "string", "maxLength": 16 },
+        "preferredLang": { "type": "string", "enum": ["sk", "en"] },
+        "isHost": { "type": "boolean" },
+        "isReady": { "type": "boolean" },
+        "isOnline": { "type": "boolean" },
+        "score": { "type": "number" },
+        "completedChallenges": { "type": "number" },
+        "miniGameWins": { "type": "number" },
+        "secretsCompleted": { "type": "number" },
+        "predictionsCorrect": { "type": "number" },
+        "joinedAt": { "type": "number" },
+        "lastSeenAt": { "type": "number" }
+      },
+      "required": ["id", "name", "avatar", "color", "preferredLang", "isHost", "isReady", "isOnline", "score", "joinedAt", "lastSeenAt"]
+    },
+    "Vote": {
+      "title": "RoomVote",
+      "description": "A player's single vote for a voting session. Doc ID = {sessionId}_{voterUid} prevents duplicates.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "maxLength": 128 },
+        "voterId": { "type": "string", "maxLength": 128 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "voterId", "targetId", "createdAt"]
+    },
+    "SecretMission": {
+      "title": "SecretMission",
+      "description": "Private secret mission readable strictly by the assigned targetPlayerId.",
+      "type": "object",
+      "properties": {
+        "missionId": { "type": "string", "maxLength": 128 },
+        "roomId": { "type": "string", "minLength": 6, "maxLength": 6 },
+        "targetPlayerId": { "type": "string", "maxLength": 128 },
+        "targetPlayerName": { "type": "string", "maxLength": 28 },
+        "textSk": { "type": "string", "maxLength": 400 },
+        "textEn": { "type": "string", "maxLength": 400 },
+        "points": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "completed", "cancelled"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["missionId", "roomId", "targetPlayerId", "targetPlayerName", "textSk", "textEn", "points", "status", "createdBy", "createdAt"]
+    },
+    "Reaction": {
+      "title": "EmojiReaction",
+      "description": "Latest live emoji reaction per player.",
+      "type": "object",
+      "properties": {
+        "playerId": { "type": "string", "maxLength": 128 },
+        "playerName": { "type": "string", "maxLength": 28 },
+        "emoji": { "type": "string", "maxLength": 16 },
+        "sentAt": { "type": "number" }
+      },
+      "required": ["playerId", "playerName", "emoji", "sentAt"]
+    },
+    "CustomCard": {
+      "title": "CustomCard",
+      "description": "User-authored bilingual custom game card.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "maxLength": 40 },
+        "type": { "type": "string", "maxLength": 40 },
+        "sk": { "type": "string", "maxLength": 360 },
+        "en": { "type": "string", "maxLength": 360 },
+        "intensity": { "type": "string", "enum": ["chill", "party", "wild", "spicy", "chaos"] },
+        "enabled": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "category", "sk", "en", "intensity", "createdBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/Room" },
+      "description": "Shared real-time state for each private 6-digit multiplayer party room."
+    },
+    "/rooms/{roomId}/players/{playerId}": {
+      "schema": { "$ref": "#/entities/Player" },
+      "description": "Connected players and live scores inside a room (up to 30)."
+    },
+    "/rooms/{roomId}/votes/{voteId}": {
+      "schema": { "$ref": "#/entities/Vote" },
+      "description": "One document per player per voting round to guarantee duplicate-vote prevention."
+    },
+    "/rooms/{roomId}/missions/{missionId}": {
+      "schema": { "$ref": "#/entities/SecretMission" },
+      "description": "Private secret missions strictly restricted to the recipient player."
+    },
+    "/rooms/{roomId}/reactions/{playerId}": {
+      "schema": { "$ref": "#/entities/Reaction" },
+      "description": "Latest live emoji reaction sent by each player."
+    },
+    "/users/{userId}/customCards/{cardId}": {
+      "schema": { "$ref": "#/entities/CustomCard" },
+      "description": "Private bilingual custom card library owned by each signed-in user."
+    }
+  }
+}

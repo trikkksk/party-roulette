@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PARTY ROULETTE icon">
+  <rect width="512" height="512" rx="112" fill="#090514" />
+  <circle cx="256" cy="256" r="184" fill="none" stroke="rgba(168,85,247,0.35)" stroke-width="6" />
+  <g transform="translate(256,256)">
+    <path d="M0,0 L0,-168 A168,168 0 0,1 118.8,-118.8 Z" fill="#a855f7" />
+    <path d="M0,0 L118.8,-118.8 A168,168 0 0,1 168,0 Z" fill="#ec4899" />
+    <path d="M0,0 L168,0 A168,168 0 0,1 118.8,118.8 Z" fill="#3b82f6" />
+    <path d="M0,0 L118.8,118.8 A168,168 0 0,1 0,168 Z" fill="#10b981" />
+    <path d="M0,0 L0,168 A168,168 0 0,1 -118.8,118.8 Z" fill="#9333ea" />
+    <path d="M0,0 L-118.8,118.8 A168,168 0 0,1 -168,0 Z" fill="#f43f5e" />
+    <path d="M0,0 L-168,0 A168,168 0 0,1 -118.8,-118.8 Z" fill="#06b6d4" />
+    <path d="M0,0 L-118.8,-118.8 A168,168 0 0,1 0,-168 Z" fill="#22c55e" />
+    <circle cx="0" cy="0" r="168" fill="none" stroke="#090514" stroke-width="10" />
+    <circle cx="0" cy="0" r="56" fill="#090514" stroke="#f8fafc" stroke-width="8" />
+    <circle cx="0" cy="0" r="22" fill="#f8fafc" />
+  </g>
+  <polygon points="256,104 234,58 278,58" fill="#fbbf24" stroke="#090514" stroke-width="6" />
+</svg>
